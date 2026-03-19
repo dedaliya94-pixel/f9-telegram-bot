@@ -56,7 +56,7 @@ def start_handler(message):
     
     caption_text = (
         f"Welcome to F9 Academy! 🎓\n\n"
-        f"To get access to our premium educational files, please complete the payment.\n\n"
+        f"*To get access to our premium educational files FOR 365 DAYS, please complete the payment.\n\n*"
         f"💰 *Price:* ₹{COURSE_PRICE}\n"
         f"🏦 *UPI ID:* `{UPI_ID}`\n\n"
         f"Scan the QR code above or copy the UPI ID to make the payment. Once successful, click the *'I Have Paid'* button."
@@ -127,7 +127,7 @@ def approve_now(call):
         
         users_col.update_one({"user_id": u_id, "channel_id": ch_id}, {"$set": {"expiry": expiry_datetime.timestamp()}}, upsert=True)
         
-        bot.send_message(u_id, f"🥳 *Payment Approved!*\n\nHere is your private join link:\n{link.invite_link}\n\n⚠️ Note: This link is single-use and your access will be valid for 1 Year.", parse_mode="Markdown")
+        bot.send_message(u_id, f"🥳 *Payment Approved!*\n\nHere is your private join link:\n{link.invite_link}\n\n⚠️ Note: This link is single-use and your access will be valid for *1 Year*.", parse_mode="Markdown")
         bot.edit_message_text(f"✅ Approved user {u_id}.", call.message.chat.id, call.message.message_id)
         
     except Exception as e:
